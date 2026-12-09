@@ -1,24 +1,244 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>생활용품 묶음 구매 실결제 단가 계산기 | Picknote Lab</title><meta name="description" content="배송비를 포함한 개당·m당·100ml당 실결제 단가를 5초 만에 비교합니다.">
-<meta property="og:type" content="website"><meta property="og:title" content="생활용품 묶음 구매 실결제 단가 계산기"><meta property="og:description" content="배송비 포함 개당·m당·100ml당 어느 묶음이 진짜 저렴한지 바로 비교하세요."><meta property="og:url" content="https://hwankatarinabluu.github.io/bulk-unit-price-2026/"><link rel="canonical" href="https://hwankatarinabluu.github.io/bulk-unit-price-2026/">
-<style>body{font:16px "Pretendard",system-ui,sans-serif;color:#17212b;background:#f4f6f8;margin:0}main{max-width:760px;padding:24px 18px 56px;margin:auto}nav.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}nav.top a{text-decoration:none;font-size:13px;font-weight:700;color:#465363;background:#fff;border:1px solid #e0e6eb;border-radius:999px;padding:6px 12px}nav.top a.active{color:#224c65;border-color:#224c65;background:#ebf4f9}h1{font-size:clamp(24px,5vw,36px);margin:8px 0 10px}p{line-height:1.6;color:#465363}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}section{background:#fff;border:1px solid #e0e6eb;border-radius:16px;padding:18px}label{display:block;font-weight:600;margin-top:14px;font-size:14px}input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #aab6c2;border-radius:8px;font:inherit;margin:6px 0}button{width:100%;padding:14px;border:0;border-radius:10px;background:#224c65;color:white;font:inherit;font-weight:700;margin:18px 0;cursor:pointer}output{display:block;background:#fff;border:1px solid #cfe0ea;padding:18px;border-radius:12px;white-space:pre-line;line-height:1.7;font-weight:700;color:#17212b}.guides{margin-top:22px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.gcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e0e6eb;border-radius:12px;padding:14px}.gcard:hover{border-color:#224c65}.gcard h3{margin:0 0 4px;font-size:15px;font-weight:800}.gcard p{margin:0;font-size:13px}small{color:#586574}a{color:#224c65}</style></head>
-<body><main>
-<nav class="top" aria-label="도구 이동">
-  <a href="https://hwankatarinabluu.github.io/">전체 허브</a>
-  <a href="https://hwankatarinabluu.github.io/bulk-unit-price-2026/" class="active">묶음 단가 계산기</a>
-  <a href="https://hwankatarinabluu.github.io/yearend-tax-2026/">연말정산 계산기</a>
-  <a href="https://hwankatarinabluu.github.io/winter-heating-2026/">겨울 전기세 계산기</a>
-  <a href="https://hwankatarinabluu.github.io/appliance-energy-2026/">1등급 가전 계산기</a>
-</nav>
-<p style="font-weight:800;color:#224c65;margin-bottom:4px">Picknote Lab · 무료 도구 04</p>
-<h1>묶음 구매, 진짜 더 저렴할까?</h1>
-<p>두 상품의 결제 금액과 배송비, 같은 단위 기준의 총 수량을 넣어 개당·m당·100ml당 실결제 단가를 바로 비교하세요. 아래 입력값은 예시이며 실제 상품 가격이 아닙니다.</p>
-<form id="f"><div class="grid"><section><h2>A 상품</h2><label for="a">상품 결제액(원, 할인 반영)</label><input id="a" type="number" min="0" step="any" required value="12000"><label for="as">배송비(원)</label><input id="as" type="number" min="0" step="any" required value="3000"><label for="aq">총 수량(동일 단위)</label><input id="aq" type="number" min="0.000001" step="any" required value="6"></section><section><h2>B 상품</h2><label for="b">상품 결제액(원, 할인 반영)</label><input id="b" type="number" min="0" step="any" required value="5500"><label for="bs">배송비(원)</label><input id="bs" type="number" min="0" step="any" required value="0"><label for="bq">총 수량(동일 단위)</label><input id="bq" type="number" min="0.000001" step="any" required value="2"></section></div><label for="u">단위 표시</label><input id="u" type="text" maxlength="20" value="개" required><button>실결제 단가 비교하기</button></form>
-<output id="result" aria-live="polite"></output>
-<div class="guides">
-  <a class="gcard" href="https://blog.naver.com/endy619/224507260350" target="_blank" rel="noopener"><h3>미닉스 음식물처리기 + 필터 유지비</h3><p>호환 활성탄 필터 4팩 기준 연 유지비 비교</p></a>
-  <a class="gcard" href="https://blog.naver.com/endy619/224507081153" target="_blank" rel="noopener"><h3>로보락 Qrevo 44~46% 할인 2종 비교</h3><p>65만 vs 79만 올인원 로봇청소기 실구매 비교</p></a>
-</div>
-<p style="margin-top:18px"><small>공식: (상품 결제액 + 배송비) ÷ 총 수량. 단위는 두 상품이 같아야 합니다. 예: 8m 리필 6개는 48m, 2개는 16m. 입력값은 브라우저에서만 계산하며 외부로 전송·저장하지 않습니다. 연결된 블로그 글에는 네이버 쇼핑 커넥트 제휴 링크가 포함될 수 있습니다.</small></p>
-</main>
-<script>const el=id=>document.getElementById(id);function compare(a,as,aq,b,bs,bq){if(![a,as,aq,b,bs,bq].every(Number.isFinite)||[a,as,b,bs].some(x=>x<0)||aq<=0||bq<=0)return null;let x=(a+as)/aq,y=(b+bs)/bq;return {x,y,diff:Math.abs(x-y),winner:x===y?'동일':x<y?'A':'B',percent:Math.max(x,y)===0?0:Math.abs(x-y)/Math.max(x,y)*100}}const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});function render(){let r=compare(...['a','as','aq','b','bs','bq'].map(k=>el(k).valueAsNumber));if(!r){el('result').textContent='금액은 0 이상, 수량은 0보다 큰 값으로 입력하세요.';return}let u=el('u').value.trim()||'단위';el('result').textContent='A: '+fmt(r.x)+'원 / '+u+'\nB: '+fmt(r.y)+'원 / '+u+'\n'+(r.winner==='동일'?'두 상품의 단가가 같습니다.':r.winner+' 상품이 '+fmt(r.diff)+'원 / '+u+' 낮습니다 (높은 단가 대비 '+fmt(r.percent)+'%).');}el('f').addEventListener('submit',e=>{e.preventDefault();render()});el('f').addEventListener('input',render);render();</script></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>생활용품 묶음 구매 실결제 단가 계산기 | Picknote Lab</title>
+  <meta name="description" content="배송비를 포함한 개당·m당·100ml당 실결제 단가를 5초 만에 비교합니다." />
+  <link rel="canonical" href="https://hwankatarinabluu.github.io/bulk-unit-price-2026/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="Picknote Lab 무료 계산기" />
+  <meta property="og:title" content="생활용품 묶음 구매 실결제 단가 계산기" />
+  <meta property="og:description" content="배송비 포함 개당·m당·100ml당 어느 묶음이 진짜 저렴한지 바로 비교하세요." />
+  <meta property="og:url" content="https://hwankatarinabluu.github.io/bulk-unit-price-2026/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="생활용품 묶음 구매 실결제 단가 계산기" />
+  <meta name="twitter:description" content="묶음 구매 vs 단품, 배송비까지 합쳐 진짜 싼 상품을 5초 만에 찾아냅니다." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "생활용품 묶음 구매 실결제 단가 계산기",
+        "url": "https://hwankatarinabluu.github.io/bulk-unit-price-2026/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko-KR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "description": "두 상품의 할인 반영 결제 금액과 배송비, 총 수량을 입력해 개당·m당·100ml당 실결제 단가와 절약 비율을 즉시 비교합니다."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "묶음 구매 단가는 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "(할인 반영 상품 결제액 + 배송비) ÷ 총 수량 공식으로 계산합니다. 예를 들어 8m 리필 6입 묶음은 총 수량을 48m로, 2입은 16m로 통일해 비교하면 정확합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "배송비가 붙는 대용량 묶음과 무료배송 소포장은 어떻게 비교하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "각 상품 입력칸에 실제 배송비(무료배송이면 0원)를 그대로 넣으면 배송비가 포함된 1단위당 실결제 단가와 더 저렴한 쪽의 할인율(%)을 바로 알려줍니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    *{box-sizing:border-box}
+    body{font:16px "Pretendard",system-ui,-apple-system,sans-serif;color:#17212b;background:#f4f6f8;margin:0;word-break:keep-all}
+    main{max-width:780px;padding:24px 16px 56px;margin:auto}
+    nav.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    nav.top a{text-decoration:none;font-size:13px;font-weight:700;color:#465363;background:#fff;border:1px solid #e0e6eb;border-radius:999px;padding:6px 12px}
+    nav.top a.active{color:#224c65;border-color:#224c65;background:#ebf4f9}
+    h1{font-size:clamp(24px,5vw,36px);margin:8px 0 10px;line-height:1.25}
+    h2{font-size:18px;margin:0 0 10px}
+    p{line-height:1.6;color:#465363}
+    .grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}}
+    section.box{background:#fff;border:1px solid #e0e6eb;border-radius:16px;padding:18px;min-width:0}
+    label{display:block;font-weight:600;margin-top:14px;font-size:14px}
+    input{width:100%;padding:12px;border:1px solid #aab6c2;border-radius:8px;font:inherit;margin:6px 0;min-width:0}
+    button{width:100%;padding:14px;border:0;border-radius:10px;background:#224c65;color:white;font:inherit;font-weight:700;margin:16px 0 12px;cursor:pointer}
+    .btn-share{background:#111827;margin:12px 0 0;font-size:14px}
+    .btn-share:hover{background:#1f2937}
+    output{display:block;background:#fff;border:1px solid #cfe0ea;padding:18px;border-radius:12px;white-space:pre-line;line-height:1.7;font-weight:700;color:#17212b}
+    .panel{margin-top:22px;background:#fff;border:1px solid #e0e6eb;border-radius:16px;padding:18px}
+    .panel h2{margin:0 0 12px;font-size:17px;font-weight:900}
+    .guides,.cross-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:600px){.guides,.cross-grid{grid-template-columns:1fr}}
+    .gcard{display:block;text-decoration:none;color:inherit;background:#f9fbfc;border:1px solid #e0e6eb;border-radius:12px;padding:14px}
+    .gcard:hover{border-color:#224c65;background:#f1f7fa}
+    .gtag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#ebf4f9;color:#224c65;margin-bottom:6px}
+    .gcard h3{margin:0 0 4px;font-size:14.5px;font-weight:800;line-height:1.38}
+    .gcard p{margin:0;font-size:13px;color:#465363}
+    .ftc-note{margin-top:12px;font-size:12px;color:#586574;background:#f7f9fb;border:1px solid #e0e6eb;border-radius:10px;padding:10px 12px;line-height:1.6}
+    .cross-link{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;color:#17212b;background:#f7f9fb;border:1px solid #e0e6eb;border-radius:10px;padding:11px 13px;font-size:13px;font-weight:700}
+    .cross-link:hover{border-color:#224c65;background:#ebf4f9;color:#224c65}
+    small{color:#586574;line-height:1.65;display:block}
+    a{color:#224c65}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="top" aria-label="도구 이동">
+      <a href="https://hwankatarinabluu.github.io/">전체 허브</a>
+      <a href="https://hwankatarinabluu.github.io/bulk-unit-price-2026/" class="active">묶음 단가 계산기</a>
+      <a href="https://hwankatarinabluu.github.io/yearend-tax-2026/">연말정산 계산기</a>
+      <a href="https://hwankatarinabluu.github.io/winter-heating-2026/">겨울 전기세 계산기</a>
+      <a href="https://hwankatarinabluu.github.io/appliance-energy-2026/">1등급 가전 계산기</a>
+    </nav>
+
+    <p style="font-weight:800;color:#224c65;margin-bottom:4px">Picknote Lab · 무료 도구 04</p>
+    <h1>묶음 구매, 진짜 더 저렴할까?</h1>
+    <p>두 상품의 결제 금액과 배송비, 같은 단위 기준의 총 수량을 넣어 개당·m당·100ml당 실결제 단가를 바로 비교하세요. 아래 입력값은 예시이며 실제 상품 가격이 아닙니다.</p>
+
+    <form id="f">
+      <div class="grid">
+        <section class="box">
+          <h2>A 상품</h2>
+          <label for="a">상품 결제액(원, 할인 반영)</label>
+          <input id="a" type="number" min="0" step="any" required value="12000" />
+          <label for="as">배송비(원)</label>
+          <input id="as" type="number" min="0" step="any" required value="3000" />
+          <label for="aq">총 수량(동일 단위)</label>
+          <input id="aq" type="number" min="0.000001" step="any" required value="6" />
+        </section>
+        <section class="box">
+          <h2>B 상품</h2>
+          <label for="b">상품 결제액(원, 할인 반영)</label>
+          <input id="b" type="number" min="0" step="any" required value="5500" />
+          <label for="bs">배송비(원)</label>
+          <input id="bs" type="number" min="0" step="any" required value="0" />
+          <label for="bq">총 수량(동일 단위)</label>
+          <input id="bq" type="number" min="0.000001" step="any" required value="2" />
+        </section>
+      </div>
+      <label for="u">단위 표시</label>
+      <input id="u" type="text" maxlength="20" value="개" required />
+      <button type="submit">실결제 단가 비교하기</button>
+    </form>
+
+    <output id="result" aria-live="polite"></output>
+    <button type="button" class="btn-share" id="shareBtn">계산 결과 복사해서 공유하기</button>
+
+    <section class="panel" aria-label="실측 비교표 추천 (최신 공식몰 할인)">
+      <h2>실측 비교표 추천 (최신 공식몰 할인)</h2>
+      <div class="guides">
+        <a class="gcard" href="https://blog.naver.com/endy619/224509676952" target="_blank" rel="noopener">
+          <span class="gtag">묶음 52%↓ · 생활소모품</span>
+          <h3>3M 노스크래치 스펀지 15개 vs 옥수수 수세미 10개</h3>
+          <p>개당 실결제 단가 1,000원대! 코팅 팬 기스 없는 수세미 묶음 비교</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224509676244" target="_blank" rel="noopener">
+          <span class="gtag">리필 26%↓ · 청소소모품</span>
+          <h3>3M 스카치브라이트 돌돌이 대형 리필 6입 vs 롱핸들</h3>
+          <p>장당 단가와 절취선 편의성 기준 실패 없는 리필 묶음 선택법</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224509675053" target="_blank" rel="noopener">
+          <span class="gtag">1+1 30~37%↓</span>
+          <h3>살림백서 세탁조 클리너 1+1 vs 터블 4개입 비교</h3>
+          <p>리뷰 15만+ 인기 세탁조 클리너 회당 단가와 성분·세정력 정리</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224507260350" target="_blank" rel="noopener">
+          <span class="gtag">주방가전 + 필터 유지비</span>
+          <h3>미닉스 더플렌더 MAX 음식물처리기 + 활성탄 필터 4팩</h3>
+          <p>본체 가격과 호환 필터 4팩 기준 연간 실제 유지비 단가 비교</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224509905569" target="_blank" rel="noopener">
+          <span class="gtag">연말 선물 26%↓</span>
+          <h3>오쏘몰 이뮨 30일분 + 7일분 증정 vs 7일 선물세트</h3>
+          <p>병당 실결제 단가 차이! 리뷰 10만+ 공식몰 슈퍼적립 구성 비교</p>
+        </a>
+        <a class="gcard" href="https://blog.naver.com/endy619/224509865713" target="_blank" rel="noopener">
+          <span class="gtag">주방가전 13%↓</span>
+          <h3>삼성 비스포크 14인용 식기세척기 vs 6인용 카운터탑</h3>
+          <p>설거지 세제·물 사용량까지 고려한 14인용 빌트인 vs 6인용 비교</p>
+        </a>
+      </div>
+      <div class="ftc-note">
+        ※ 연결된 블로그 글 내 제휴 링크는 <strong>네이버 쇼핑 커넥트</strong> 활동의 일환으로, 판매 발생 시 일정액의 수수료를 제공받을 수 있습니다.
+      </div>
+    </section>
+
+    <section class="panel" aria-label="다른 무료 계산기 4종 바로가기">
+      <h2>다른 무료 계산기 4종 바로가기</h2>
+      <div class="cross-grid">
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/yearend-tax-2026/"><span>2026 연말정산 카드·연금저축 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/winter-heating-2026/"><span>겨울 난방비·전기히터 누진세 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/appliance-energy-2026/"><span>가전 1등급 vs 3등급 10년 전기세 계산기</span><span>→</span></a>
+        <a class="cross-link" href="https://hwankatarinabluu.github.io/vacuum-tco-2026/"><span>청소기 5년 총유지비(TCO) 계산기</span><span>→</span></a>
+      </div>
+    </section>
+
+    <p style="margin-top:18px">
+      <small>공식: (상품 결제액 + 배송비) ÷ 총 수량. 단위는 두 상품이 같아야 합니다. 예: 8m 리필 6개는 48m, 2개는 16m. 입력값은 브라우저에서만 계산하며 외부로 전송·저장하지 않습니다. 연결된 블로그 글에는 네이버 쇼핑 커넥트 제휴 링크가 포함될 수 있습니다. · <a href="https://hwankatarinabluu.github.io/">전체 무료 계산기 허브</a></small>
+    </p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">복사 완료! 카톡·스레드에 붙여넣기 하세요</div>
+
+  <script>
+    const el=id=>document.getElementById(id);
+    let lastShareText="";
+    function compare(a,as,aq,b,bs,bq){
+      if(![a,as,aq,b,bs,bq].every(Number.isFinite)||[a,as,b,bs].some(x=>x<0)||aq<=0||bq<=0)return null;
+      let x=(a+as)/aq,y=(b+bs)/bq;
+      return {x,y,diff:Math.abs(x-y),winner:x===y?'동일':x<y?'A':'B',percent:Math.max(x,y)===0?0:Math.abs(x-y)/Math.max(x,y)*100};
+    }
+    const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});
+    function render(){
+      let r=compare(...['a','as','aq','b','bs','bq'].map(k=>el(k).valueAsNumber));
+      if(!r){
+        el('result').textContent='금액은 0 이상, 수량은 0보다 큰 값으로 입력하세요.';
+        lastShareText='';
+        return;
+      }
+      let u=el('u').value.trim()||'단위';
+      let verdict=r.winner==='동일'?'두 상품의 단가가 같습니다.':r.winner+' 상품이 '+fmt(r.diff)+'원 / '+u+' 낮습니다 (높은 단가 대비 '+fmt(r.percent)+'%).';
+      el('result').textContent='A: '+fmt(r.x)+'원 / '+u+'\nB: '+fmt(r.y)+'원 / '+u+'\n'+verdict;
+      lastShareText=[
+        `[묶음 구매 실결제 단가 계산] A ${fmt(r.x)}원/${u} vs B ${fmt(r.y)}원/${u}`,
+        verdict,
+        `무료 계산기: https://hwankatarinabluu.github.io/bulk-unit-price-2026/`
+      ].join('\n');
+    }
+    function showToast(msg){
+      const t=el('toast');
+      t.textContent=msg;
+      t.style.display='block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer=setTimeout(()=>{t.style.display='none';},2400);
+    }
+    el('shareBtn').addEventListener('click',async()=>{
+      if(!lastShareText) render();
+      if(!lastShareText) return;
+      try{
+        await navigator.clipboard.writeText(lastShareText);
+        showToast('복사 완료! 카톡·스레드에 붙여넣기 하세요');
+      }catch{
+        const ta=document.createElement('textarea');
+        ta.value=lastShareText;
+        ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');showToast('복사 완료! 카톡·스레드에 붙여넣기 하세요');}
+        catch{alert(lastShareText);}
+        document.body.removeChild(ta);
+      }
+    });
+    el('f').addEventListener('submit',e=>{e.preventDefault();render();});
+    el('f').addEventListener('input',render);
+    render();
+  </script>
+</body>
+</html>
